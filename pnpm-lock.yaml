@@ -21,8 +21,8 @@ importers:
         specifier: ^6.19.0
         version: 6.19.0(@types/react@19.3.0)(react@19.3.1)
       moosburg-design:
-        specifier: github:bagruber/moosburg-design#v0.4.1
-        version: https://codeload.github.com/bagruber/moosburg-design/tar.gz/161915d108e0c252c6cbb721de384cfbe8bd96ef
+        specifier: github:bagruber/moosburg-design#v0.4.2
+        version: https://codeload.github.com/bagruber/moosburg-design/tar.gz/a3777bef68001df9efa87b08d29511cf6acef4ab
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -659,9 +659,9 @@ packages:
   minimist@1.2.8:
     resolution: {integrity: sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA==}
 
-  moosburg-design@https://codeload.github.com/bagruber/moosburg-design/tar.gz/161915d108e0c252c6cbb721de384cfbe8bd96ef:
-    resolution: {gitHosted: true, tarball: https://codeload.github.com/bagruber/moosburg-design/tar.gz/161915d108e0c252c6cbb721de384cfbe8bd96ef}
-    version: 0.4.1
+  moosburg-design@https://codeload.github.com/bagruber/moosburg-design/tar.gz/a3777bef68001df9efa87b08d29511cf6acef4ab:
+    resolution: {gitHosted: true, tarball: https://codeload.github.com/bagruber/moosburg-design/tar.gz/a3777bef68001df9efa87b08d29511cf6acef4ab}
+    version: 0.4.2
 
   murmurhash-js@1.0.0:
     resolution: {integrity: sha512-TvmkNhkv8yct0SVBSy+o8wYzXjE4Zz3PCesbfs8HiCXXdcTuocApFv11UWlNFWKYsP2okqrhb7JNlSm9InBhIw==}
@@ -1314,7 +1314,7 @@ snapshots:
 
   minimist@1.2.8: {}
 
-  moosburg-design@https://codeload.github.com/bagruber/moosburg-design/tar.gz/161915d108e0c252c6cbb721de384cfbe8bd96ef: {}
+  moosburg-design@https://codeload.github.com/bagruber/moosburg-design/tar.gz/a3777bef68001df9efa87b08d29511cf6acef4ab: {}
 
   murmurhash-js@1.0.0: {}
 
