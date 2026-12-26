@@ -7,10 +7,17 @@ import {
   Code,
   Envelope,
   Scroll,
+  UsersThree,
   X,
 } from "@phosphor-icons/react";
+import betreiberzeile from "moosburg-design/bausteine/betreiberzeile.html?raw";
 
 const DATA_HUB = "https://moosburg.eu/data/";
+
+// Kurze Variante: Die Karte fuellt den Bildschirm und scrollt nicht, die Zeile
+// laeuft also nie weg. Schmal bleiben deshalb nur Rose und Satz; die Verweise
+// auf moosburg.de und "Wer dahintersteht" stehen dann im Panel.
+const BETREIBERZEILE = betreiberzeile.replace('class="betreiberzeile"', 'class="betreiberzeile betreiberzeile--kurz"');
 
 /** CSS-Maske fuer eine Datei unter public/, damit die Form eine Token-Farbe annimmt. */
 function maske(datei: string): CSSProperties {
@@ -74,6 +81,9 @@ export function Kopf({
   return (
     <header className="relative z-30 shrink-0">
       <Stripe />
+      {/* Festes Teilstueck aus moosburg-design, keine Eingabe, deshalb als HTML
+          eingesetzt. Rand ab lg auf die Flucht des Bands (lg:px-5). */}
+      <div className="lg:[--betreiber-rand:1.25rem]" dangerouslySetInnerHTML={{ __html: BETREIBERZEILE }} />
       <div className="flex h-[60px] items-center gap-1 bg-thema-aubergine px-1.5 lg:h-[52px] lg:gap-4 lg:px-5">
         <a
           href={DATA_HUB}
@@ -201,7 +211,7 @@ function UeberDasProjekt({ children }: { children: ReactNode }) {
   );
 }
 
-/** Inhalt des Panels: Name, ein Satz, Hinweis, dann die vier festen Wege. */
+/** Inhalt des Panels: Name, ein Satz, Hinweis, dann die fuenf festen Wege. */
 export function PanelInhalt({
   name,
   satz,
@@ -216,7 +226,11 @@ export function PanelInhalt({
       <p className="mt-3 font-display text-lg font-semibold">{name}</p>
       <p className="mt-1 text-sm text-ink-soft">{satz}</p>
       <p className="mt-3 rounded-md bg-cream-dark px-3 py-2 text-sm text-ink-soft">
-        Privates Projekt, kein Auftritt der Stadt. Verbindlich sind die jeweiligen Quellen.
+        Amtlich ist{" "}
+        <a href="https://www.moosburg.de/" className="underline underline-offset-2">
+          moosburg.de
+        </a>
+        . Verbindlich sind die jeweiligen Quellen.
       </p>
       <ul className="mt-3">
         <li>
@@ -226,7 +240,13 @@ export function PanelInhalt({
           </a>
         </li>
         <li>
-          <a href="https://moosburg.eu/#impressum" className={linkZeile}>
+          <a href="https://moosburg.eu/ueber/" className={linkZeile}>
+            <UsersThree size={18} aria-hidden className="text-ink-muted" />
+            Wer dahintersteht
+          </a>
+        </li>
+        <li>
+          <a href="https://moosburg.eu/impressum/" className={linkZeile}>
             <Envelope size={18} aria-hidden className="text-ink-muted" />
             Impressum und Kontakt
           </a>
