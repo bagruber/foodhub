@@ -32,6 +32,10 @@ jobs:
       - run: pnpm test
       - run: pnpm run build
 
+      # Die Karte einmal im Chrome des Runners, bevor etwas hochgeladen wird
+      # (scripts/rauchtest.mjs).
+      - run: pnpm run rauchtest
+
       - name: Sanity-check dist/
         run: |
           ls -la dist

@@ -37,6 +37,10 @@ jobs:
       - run: pnpm test
       - run: pnpm run build:hostinger
 
+      # Die Karte einmal im Chrome des Runners, bevor etwas hochgeladen wird
+      # (scripts/rauchtest.mjs).
+      - run: pnpm run rauchtest
+
       # Der Basispfad steckt in den Verweisen von index.html. Stimmt er nicht,
       # laedt auf moosburg.eu kein Skript, und zwar ohne Fehlermeldung im Log.
       - name: Basispfad im Build pruefen
